@@ -1,0 +1,18 @@
+[package]
+name = "edgepredict-sim"
+description = "Physics simulator of shop fridges, their sensors, their users and their failures"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+edgepredict-core.workspace = true
+libm.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
