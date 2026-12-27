@@ -176,7 +176,7 @@ impl Case {
         let features = self.warmup.features(self.room, Self::limit(), self.stats.as_ref());
         let hours = self.actual.max(0.5) / 60.0;
         let warming = decay_needed(self.probe, self.room, Self::limit()) / hours;
-        features.iter().all(|x| x.is_finite()).then(|| (features, warming.ln()))
+        features.iter().all(|x| x.is_finite()).then(|| (features, libm::log(warming)))
     }
 }
 
@@ -192,7 +192,7 @@ pub fn train(fridges: u64) -> HoldoverModel {
         let held_out = rows(&calibration, stage);
         // ln(actual / predicted time) = ln(predicted / actual warming).
         let errors: Vec<f64> =
-            held_out.iter().map(|(x, y)| model.estimate(x).warming.ln() - y).collect();
+            held_out.iter().map(|(x, y)| libm::log(model.estimate(x).warming) - y).collect();
         (model.error_low, model.error_high) = conformal::error_bounds(&errors, COVERAGE);
         let mut novelty: Vec<f64> =
             held_out.iter().map(|(x, _)| model.estimate(x).novelty).collect();

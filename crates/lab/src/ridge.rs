@@ -21,7 +21,7 @@ pub fn fit(rows: &[(Features, f64)]) -> StageModel {
                 let model = fit_with(&part(false), penalty);
                 part(true)
                     .iter()
-                    .map(|(x, y)| (model.estimate(x).warming.ln() - y).powi(2))
+                    .map(|(x, y)| (libm::log(model.estimate(x).warming) - y).powi(2))
                     .sum::<f64>()
             })
             .sum()
@@ -95,7 +95,7 @@ mod tests {
         x[0] = 1.0;
         x[1] = 1.0;
         x[5] = 7.0;
-        assert!((model.estimate(&x).warming.ln() - 2.2).abs() < 0.01);
+        assert!((libm::log(model.estimate(&x).warming) - 2.2).abs() < 0.01);
         assert_eq!(model.scale[5].to_bits(), 0, "constant inputs are switched off");
     }
 }

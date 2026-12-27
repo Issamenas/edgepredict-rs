@@ -36,7 +36,7 @@ mod tests {
     #[test]
     fn coverage_holds_for_a_skewed_distribution() {
         let mut rng = Rng::new(11, 0);
-        let mut skewed = || rng.normal().exp();
+        let mut skewed = || libm::exp(rng.normal());
         let mut covered = 0;
         for _ in 0..2000 {
             let calibration: Vec<f64> = (0..99).map(|_| skewed()).collect();

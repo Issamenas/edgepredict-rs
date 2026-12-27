@@ -1,0 +1,9 @@
+# The operating system's mathematics differs in the last digit between platforms, which would make
+# the committed model and results irreproducible.
+disallowed-methods = [
+  { path = "f64::ln", replacement = "libm::log" },
+  { path = "f64::exp", replacement = "libm::exp" },
+  { path = "f64::powf", replacement = "libm::pow" },
+  { path = "f64::sin", replacement = "libm::sin" },
+  { path = "f64::cos", replacement = "libm::cos" },
+]

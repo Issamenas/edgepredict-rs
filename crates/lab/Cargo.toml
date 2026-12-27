@@ -8,6 +8,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+libm.workspace = true
 edgepredict-core.workspace = true
 edgepredict-sim.workspace = true
 rayon.workspace = true
