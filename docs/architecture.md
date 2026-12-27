@@ -14,6 +14,8 @@ flowchart BT
     cli --> lab
     cli --> server
     cli --> sim
+    web --> core
+    web --> sim
 ```
 
 Everything points to `core`. It knows nothing about networks, files or simulations.
@@ -62,6 +64,11 @@ Ridge regression and conformal calibration take about 200 lines, and the result 
 
 ### The dashboard is a single file
 No build step, no CDN, no external font. It works on a shop's local network without internet.
+
+### The live demo has no server
+The real server needs a disk and one process that never stops, which free static hosting does not offer. The demo therefore compiles the simulator and `core` to WebAssembly and answers the dashboard in the visitor's browser with the same JSON. It does not show the HTTP API, the database or recovery after a crash; `edgepredict demo` and the tests do.
+
+`crates/web/build.sh` builds it into `dist/`, and `vercel.json` publishes that folder.
 
 ## Security
 

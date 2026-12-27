@@ -1,5 +1,7 @@
 # EdgePredict
 
+**[▶ Open the live demo](https://edgepredict.vercel.app)**: simulated fridges, running in your browser.
+
 [![CI](https://github.com/Issamenas/edgepredict-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/Issamenas/edgepredict-rs/actions/workflows/ci.yml)
 
 **When the power fails, how long will the food in this fridge stay cold?**
@@ -18,7 +20,9 @@ It is written in Rust from the sensor logic to the web server. The dashboard spe
 
 ## Try it
 
-You need [Rust](https://rustup.rs) 1.92 or newer. On Windows, the Rust installer also offers the required Visual Studio C++ Build Tools.
+The [live demo](https://edgepredict.vercel.app) needs no installation. The same Rust code that would run on the sensor board is compiled to WebAssembly.
+
+To run the complete system with server and database, you need [Rust](https://rustup.rs) 1.92 or newer. On Windows, the Rust installer also offers the required Visual Studio C++ Build Tools.
 
 ```bash
 git clone https://github.com/Issamenas/edgepredict-rs.git
@@ -72,6 +76,7 @@ Without cooling, food approaches room temperature along a known curve. Only its 
 | [`sim`](crates/sim) | Physical simulation of fridges, shops, sensors and faults |
 | [`lab`](crates/lab) | Training, calibration and every experiment |
 | [`server`](crates/server) | HTTP API, storage and dashboard |
+| [`web`](crates/web) | The live demo: simulation and decisions in the browser, without a server |
 | [`cli`](crates/cli) | The `edgepredict` program |
 
 ## Use it
