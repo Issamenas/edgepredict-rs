@@ -30,10 +30,10 @@ header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 h1 { font-size: 18px; font-weight: 650; }
 h2 { font-size: 15px; font-weight: 600; }
 #link { font-size: 13px; color: var(--ink-2); margin-inline-end: auto; }
-select, button, a.button {
+select, button {
   font: inherit; font-size: 14px; color: var(--ink); background: var(--surface);
   border: 1px solid var(--axis); border-radius: 8px; padding: 6px 10px; min-height: 36px;
-  text-decoration: none; cursor: pointer;
+  cursor: pointer;
 }
 :focus-visible { outline: 2px solid var(--probe); outline-offset: 2px; }
 .panel { background: var(--surface); border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); }
@@ -93,6 +93,7 @@ footer { margin-top: 20px; font-size: 13px; color: var(--ink-2); max-width: 75ch
     <option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option>
   </select>
 </header>
+<!-- The web demonstration inserts its banner and data source here. -->
 <main>
   <ul id="fridges"></ul>
   <p id="empty" class="panel" hidden></p>
@@ -111,7 +112,7 @@ footer { margin-top: 20px; font-size: 13px; color: var(--ink-2); max-width: 75ch
         <select id="hours" data-label="period">
           <option value="6"></option><option value="24" selected></option><option value="168"></option>
         </select>
-        <a class="button" id="csv" data-t="download"></a>
+        <button id="csv" data-t="download"></button>
       </div>
       <p class="legend" id="legend"></p>
       <div id="chart"><svg role="img"></svg><div id="tip" hidden></div></div>
@@ -226,6 +227,25 @@ const TEXT = {
     },
   },
 };
+const getJson = async url => {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+};
+const fridgeUrl = id => `/api/v1/fridges/${encodeURIComponent(id)}`;
+/** Where data comes from. The web demonstration replaces it with a simulation in the browser. */
+const source = globalThis.demoSource ?? {
+  list: () => getJson("/api/v1/fridges"),
+  history: (id, hours) => getJson(`${fridgeUrl(id)}/history?hours=${hours}`),
+  events: id => getJson(`${fridgeUrl(id)}/events`),
+  csv: (id, hours) => { location.href = `${fridgeUrl(id)}/samples.csv?hours=${hours}`; },
+  subscribe({ open, update, lost }) {
+    const stream = new EventSource("/api/v1/stream");
+    stream.onopen = open;
+    stream.onmessage = message => update(JSON.parse(message.data));
+    stream.onerror = lost;
+  },
+};
 const SERIES = ["probe", "air", "room"];
 const $ = id => document.getElementById(id);
 let lang = localStorage.getItem("lang") || navigator.language.slice(0, 2);
@@ -329,7 +349,6 @@ function drawDetail() {
   const values = s ? [["probe", s.probe_c], ["air", s.air_c], ["room", s.room_c], ["limit", f.limit_c]] : [];
   $("now").replaceChildren(...values.map(([key, value]) =>
     el("div", "", el("dt", "", T[key]), el("dd", "", temp(value)))));
-  $("csv").href = `/api/v1/fridges/${encodeURIComponent(f.id)}/samples.csv?hours=${$("hours").value}`;
 }
 
 const W = 1000, H = 260, PAD = { l: 40, r: 12, t: 10, b: 26 };
@@ -428,16 +447,16 @@ function draw() {
   for (const option of $("hours").options) option.textContent = T.hours[option.value];
   $("link").textContent = live ? T.live : T.offline;
   drawList(); drawDetail(); drawChart(); drawEvents();
+  source.translate?.(lang);
 }
 
 let loading = false, again = false;
 async function load() {
   if (loading) { again = true; return; }
   loading = true;
-  const id = selected, base = `/api/v1/fridges/${encodeURIComponent(id)}`;
+  const id = selected;
   try {
-    const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); };
-    const [p, e] = await Promise.all([get(`${base}/history?hours=${$("hours").value}`), get(`${base}/events`)]);
+    const [p, e] = await Promise.all([source.history(id, $("hours").value), source.events(id)]);
     if (id === selected) {
       points = p;
       const changed = JSON.stringify(e) !== JSON.stringify(events);
@@ -451,28 +470,28 @@ async function load() {
 }
 
 function connect() {
-  const stream = new EventSource("/api/v1/stream");
-  stream.onopen = async () => {
-    const list = await (await fetch("/api/v1/fridges")).json();
-    fridges = new Map(list.map(f => [f.id, f]));
-    live = true;
-    draw();
-    if (selected) load();
-  };
   let pending = false;
-  stream.onmessage = message => {
-    const f = JSON.parse(message.data);
-    fridges.set(f.id, f);
-    if (!pending) {
+  source.subscribe({
+    async open() {
+      const list = await source.list();
+      fridges = new Map(list.map(f => [f.id, f]));
+      live = true;
+      draw();
+      if (selected) load();
+    },
+    update(f) {
+      fridges.set(f.id, f);
+      if (pending) return;
       pending = true;
       // Many samples can arrive at once; people need one refresh.
       setTimeout(() => { pending = false; drawList(); drawDetail(); load(); }, 1000);
-    }
-  };
-  stream.onerror = () => { live = false; $("link").textContent = T.offline; };
+    },
+    lost() { live = false; $("link").textContent = T.offline; },
+  });
 }
 
 $("lang").onchange = event => { lang = event.target.value; localStorage.setItem("lang", lang); draw(); };
+$("csv").onclick = () => source.csv(selected, $("hours").value);
 $("hours").onchange = () => { drawDetail(); load(); };
 addEventListener("resize", drawChart);
 draw();

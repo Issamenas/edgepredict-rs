@@ -33,6 +33,7 @@ tokio-stream = { version = "0.1.19", features = ["sync"] }
 tower = { version = "0.5", features = ["util"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+wasm-bindgen = "=0.2.131"
 ureq = { version = "3.6", default-features = false, features = ["json"] }
 
 [workspace.lints.rust]

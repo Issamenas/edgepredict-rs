@@ -1,0 +1,43 @@
+<p id="demo" class="panel" style="padding: 10px 16px; margin-bottom: 16px; font-size: 14px"></p>
+<script type="module">
+import init, { Demo } from "./edgepredict_web.js";
+await init();
+globalThis.startDemo(new Demo(Math.floor(Date.now() / 1000)));
+</script>
+<script>
+"use strict";
+// Takes the place of the server. Everything happens in this browser.
+globalThis.demoSource = (() => {
+  const TEXT = {
+    en: "Live demo with simulated fridges, running entirely in your browser. One minute here is one hour there: the power fails after a few seconds.",
+    fr: "Démo en direct avec des réfrigérateurs simulés, entièrement dans votre navigateur. Une minute ici vaut une heure là-bas : le courant est coupé après quelques secondes.",
+    ar: "عرض حي لثلاجات محاكاة يعمل بالكامل داخل متصفحك. دقيقة هنا تعادل ساعة هناك، وتنقطع الكهرباء بعد ثوانٍ قليلة.",
+  };
+  const STEP_MS = 500; // One sample covers 30 seconds.
+  const ready = new Promise(resolve => { globalThis.startDemo = resolve; });
+  return {
+    list: async () => JSON.parse((await ready).list()),
+    history: async (id, hours) => JSON.parse((await ready).history(id, Number(hours))),
+    events: async id => JSON.parse((await ready).events(id)),
+    async csv(id, hours) {
+      const url = URL.createObjectURL(new Blob([(await ready).csv(id, Number(hours))], { type: "text/csv" }));
+      Object.assign(document.createElement("a"), { href: url, download: `${id}.csv` }).click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    },
+    async subscribe({ open, update }) {
+      const demo = await ready;
+      await open();
+      let last = performance.now();
+      setInterval(() => {
+        // Browsers slow down timers in the background. Catch up, but not by more than an hour.
+        const steps = Math.min(120, Math.floor((performance.now() - last) / STEP_MS));
+        if (steps === 0) return;
+        last = steps === 120 ? performance.now() : last + steps * STEP_MS;
+        demo.advance(steps);
+        JSON.parse(demo.list()).forEach(update);
+      }, STEP_MS);
+    },
+    translate: lang => { document.getElementById("demo").textContent = TEXT[lang]; },
+  };
+})();
+</script>

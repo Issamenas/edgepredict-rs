@@ -8,6 +8,8 @@
 //! Results are bit-for-bit identical on every platform: the generator is defined in this crate
 //! and all transcendental functions come from `libm`.
 
+pub mod demo;
+
 mod fridge;
 mod population;
 mod rng;

@@ -1,0 +1,22 @@
+[package]
+name = "edgepredict-web"
+description = "The demonstration as a web page, simulated in the visitor's browser"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+edgepredict-core = { workspace = true, features = ["serde"] }
+edgepredict-sim.workspace = true
+serde = { workspace = true, features = ["std"] }
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+
+[lints]
+workspace = true

@@ -66,3 +66,9 @@ jobs:
       - uses: actions/checkout@v7
       - run: rustup toolchain install stable --profile minimal --target riscv32imc-unknown-none-elf && rustup default stable
       - run: cargo build -p edgepredict-device --release --locked --target riscv32imc-unknown-none-elf
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash crates/web/build.sh
