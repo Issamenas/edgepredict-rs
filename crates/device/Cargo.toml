@@ -1,0 +1,18 @@
+[package]
+name = "edgepredict-device"
+description = "no_std device logic: monitoring, local alarm and store-and-forward queue"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+edgepredict-core.workspace = true
+heapless.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true
