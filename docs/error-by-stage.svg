@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" font-family="system-ui, sans-serif" font-size="12" role="img" aria-label="Median error by time since the power cut. The table below has the values.">
+<rect width="720" height="356" fill="#ffffff"/>
+<text x="16" y="26" font-size="15" font-weight="600" fill="#191919">Median error of the predicted time left</text>
+<text x="16" y="45" fill="#666666">Simulated outages. Lines leave the chart above 100 %.</text>
+<clipPath id="plot"><rect x="56" y="64" width="534" height="242"/></clipPath>
+<line x1="56" x2="590" y1="300.0" y2="300.0" stroke="#e6e6e6"/><text x="48" y="304.0" text-anchor="end" fill="#666666">0 %</text>
+<line x1="56" x2="590" y1="241.0" y2="241.0" stroke="#e6e6e6"/><text x="48" y="245.0" text-anchor="end" fill="#666666">25 %</text>
+<line x1="56" x2="590" y1="182.0" y2="182.0" stroke="#e6e6e6"/><text x="48" y="186.0" text-anchor="end" fill="#666666">50 %</text>
+<line x1="56" x2="590" y1="123.0" y2="123.0" stroke="#e6e6e6"/><text x="48" y="127.0" text-anchor="end" fill="#666666">75 %</text>
+<line x1="56" x2="590" y1="64.0" y2="64.0" stroke="#e6e6e6"/><text x="48" y="68.0" text-anchor="end" fill="#666666">100 %</text>
+<text x="80.0" y="320" text-anchor="middle" fill="#666666">0–10</text>
+<text x="161.0" y="320" text-anchor="middle" fill="#666666">10–20</text>
+<text x="242.0" y="320" text-anchor="middle" fill="#666666">20–40</text>
+<text x="323.0" y="320" text-anchor="middle" fill="#666666">40–60</text>
+<text x="404.0" y="320" text-anchor="middle" fill="#666666">60–90</text>
+<text x="485.0" y="320" text-anchor="middle" fill="#666666">90–150</text>
+<text x="566.0" y="320" text-anchor="middle" fill="#666666">150+</text>
+<text x="323.0" y="342" text-anchor="middle" fill="#666666">Minutes since the power cut</text>
+<polyline clip-path="url(#plot)" points="80.0,-184.0 161.0,99.6 242.0,210.2 323.0,255.9 404.0,265.0 485.0,266.3 566.0,264.0" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="161.0" cy="99.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="242.0" cy="210.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="323.0" cy="255.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="404.0" cy="265.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="485.0" cy="266.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="566.0" cy="264.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polyline clip-path="url(#plot)" points="80.0,-341.0 161.0,-35.2 242.0,121.6 323.0,196.9 404.0,225.1 485.0,239.5 566.0,240.9" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="242.0" cy="121.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="323.0" cy="196.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="404.0" cy="225.1" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="485.0" cy="239.5" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="566.0" cy="240.9" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<polyline clip-path="url(#plot)" points="80.0,251.8 161.0,256.0 242.0,264.2 323.0,271.3 404.0,273.7 485.0,272.6 566.0,269.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.0" cy="251.8" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="161.0" cy="256.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="242.0" cy="264.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="323.0" cy="271.3" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="404.0" cy="273.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="485.0" cy="272.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="566.0" cy="269.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="598" cy="240.9" r="4" fill="#00b894"/><text x="608" y="244.9" fill="#191919">Physics only 25 %</text>
+<circle cx="598" cy="264.0" r="4" fill="#f47230"/><text x="608" y="268.0" fill="#191919">Straight line 15 %</text>
+<circle cx="598" cy="280.0" r="4" fill="#257de0"/><text x="608" y="284.0" fill="#191919">EdgePredict 13 %</text>
+</svg>
