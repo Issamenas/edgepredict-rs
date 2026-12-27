@@ -70,11 +70,9 @@ fn parse(text: &str) -> anyhow::Result<Vec<Reading>> {
 
 /// Time at which the probe crossed the limit, interpolated between readings.
 fn crossing(readings: &[Reading], limit: f64) -> Option<f64> {
-    readings.windows(2).find_map(|pair| {
-        let [a, b] = pair else { return None };
-        (a.probe < limit && b.probe >= limit)
-            .then(|| a.minutes + (b.minutes - a.minutes) * (limit - a.probe) / (b.probe - a.probe))
-    })
+    let pair = readings.windows(2).find(|pair| pair[0].probe < limit && pair[1].probe >= limit)?;
+    let share = (limit - pair[0].probe) / (pair[1].probe - pair[0].probe);
+    Some(pair[0].minutes + (pair[1].minutes - pair[0].minutes) * share)
 }
 
 fn analyze(readings: &[Reading], limit: f64) -> String {
