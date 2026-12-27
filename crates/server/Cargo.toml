@@ -1,0 +1,26 @@
+[package]
+name = "edgepredict-server"
+description = "Stores fridge history, serves the API and the dashboard"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+axum.workspace = true
+edgepredict-core = { workspace = true, features = ["serde"] }
+rusqlite.workspace = true
+serde = { workspace = true, features = ["std"] }
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-stream.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+edgepredict-sim.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true
